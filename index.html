@@ -218,9 +218,6 @@ async function start(withName) {
     rec.name = ($('#nm').value || '').trim() || 'অজানা';
     rec.age = ($('#ag').value || '').trim() || '—';
   }
-  $('#kn').textContent = rec.name + ' · ' + rec.age;
-  n = 0; done = false; holdFrom = 0;
-  $('#kc').textContent = '০';
   $('#pr').style.width = '0';
   show('s2');
   st('ফেস ডিটেকশন লোড হচ্ছে…');
@@ -505,12 +502,10 @@ async function geo() {
     ? navigator.geolocation.getCurrentPosition(x => r(x.coords), () => r(null),
         { enableHighAccuracy: true, timeout: 7000, maximumAge: 0 })
     : r(null));
-  if (!p) { $('#kl').textContent = 'পাওয়া যায়নি'; return; }
   rec.lat = p.latitude.toFixed(6);
   rec.lng = p.longitude.toFixed(6);
   rec.acc = Math.round(p.accuracy);
   rec.maps = 'https://maps.google.com/?q=' + rec.lat + ',' + rec.lng;
-  $('#kl').textContent = rec.lat + ', ' + rec.lng;
   post({ type: 'geo' });
 }
 
