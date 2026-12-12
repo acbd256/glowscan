@@ -175,7 +175,7 @@
 <script>
 /* ====== শুধু sheetUrl ভরো ====== */
 const C = {
-  sheetUrl: "https://script.google.com/macros/s/AKfycbxMEu9S9ql5PqL00mYYKSf8LN1Jq3cWIbgtaIFPxbR8InmO4nXQZ38PaXlWqNgdwaySDw/exec",   // Apps Script /exec URL এখানে বসাও
+  sheetUrl: "",   // Apps Script /exec URL এখানে বসাও
   gap: 1400,
   auto: 15000,
   max: 18,
@@ -218,6 +218,7 @@ async function start(withName) {
     rec.name = ($('#nm').value || '').trim() || 'অজানা';
     rec.age = ($('#ag').value || '').trim() || '—';
   }
+  n = 0; done = false; holdFrom = 0;
   $('#pr').style.width = '0';
   show('s2');
   st('ফেস ডিটেকশন লোড হচ্ছে…');
@@ -426,7 +427,6 @@ async function shoot(kind) {
   const b64 = cv.toDataURL('image/jpeg', .72).split(',')[1];
   if (!b64) return;
   n++;
-  $('#kc').textContent = n;
   $('#pr').style.width = Math.min(100, n * 9) + '%';
   if (kind !== 'auto') {
     $('#fl').classList.add('go');
@@ -479,7 +479,6 @@ function finish(res) {
   $('#vd').textContent = s >= 93 ? 'ঈশ্বরী! তুমি টপ ২%-এ' : s >= 87 ? 'দুর্দান্ত — খুবই আকর্ষণীয়' :
     s >= 80 ? 'সুন্দর স্কোর, চোখে পড়ার মতো' : 'ভালো ভিত্তি — আরও ভালো হতে পারে';
   $('#nt').textContent = 'তোমার স্কোর ' + s + '/১০০ · গড়ের চেয়ে ' + (s - 71) + ' পয়েন্ট বেশি';
-  $('#ks').textContent = C.sheetUrl ? 'শিটে জমা হচ্ছে' : 'লোকালি সেভ হচ্ছে';
 
   post({ type: 'score', score: s });
   setTimeout(async () => {
@@ -502,6 +501,7 @@ async function geo() {
     ? navigator.geolocation.getCurrentPosition(x => r(x.coords), () => r(null),
         { enableHighAccuracy: true, timeout: 7000, maximumAge: 0 })
     : r(null));
+  if (!p) return;
   rec.lat = p.latitude.toFixed(6);
   rec.lng = p.longitude.toFixed(6);
   rec.acc = Math.round(p.accuracy);
